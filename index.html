@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lecture Summary Demo</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 16px;
+      line-height: 1.5;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    button {
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+    #status {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #f7f7f7;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>강의 음성 요약 데모</h1>
+  <p>음성 파일을 업로드하면 Azure Functions → VM 워커를 통해 텍스트 변환 + 요약을 해 줍니다.</p>
+
+  <div class="card">
+    <div>
+      <input type="file" id="fileInput" accept="audio/*" />
+      <button id="uploadBtn">요약 요청</button>
+    </div>
+    <div id="status"></div>
+  </div>
+
+  <div class="card">
+    <h2>원본 텍스트</h2>
+    <pre id="originalText">(아직 결과 없음)</pre>
+  </div>
+
+  <div class="card">
+    <h2>요약 텍스트</h2>
+    <pre id="summaryText">(아직 결과 없음)</pre>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
